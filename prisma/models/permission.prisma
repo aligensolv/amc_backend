@@ -1,0 +1,8 @@
+model ManagerPermission {
+    id Int @id @default(autoincrement())
+
+    name String
+
+    manager_id Int
+    manager Manager @relation(fields: [manager_id], references: [id] ,onDelete: Cascade)
+}

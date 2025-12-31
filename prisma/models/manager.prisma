@@ -1,0 +1,19 @@
+model Manager {
+  id        Int @id @default(autoincrement())
+  name      String
+  username     String   @unique
+  connected_email String?
+  password String
+
+  permissions ManagerPermission[]
+  role ManagerRole @default(admin)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  last_login_at DateTime?
+}
+
+enum ManagerRole {
+  super_admin
+  admin
+}
